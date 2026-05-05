@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VanBerto's · Francisco Ferreira Drummond</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{width:100%;min-height:100%;}
+body{
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:clamp(10px,3vw,24px) clamp(8px,3vw,16px);
+  min-height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(ellipse at 20% 30%,rgba(120,60,0,0.55) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 70%,rgba(80,30,0,0.45) 0%,transparent 55%),
+    radial-gradient(ellipse at 55% 10%,rgba(200,140,0,0.22) 0%,transparent 45%),
+    linear-gradient(160deg,#1a0c00 0%,#2a1200 40%,#1a0800 100%);
+  animation:bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse{0%{filter:hue-rotate(0deg) brightness(1);}100%{filter:hue-rotate(8deg) brightness(1.06);}}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 8%,rgba(255,255,255,0.9),transparent),
+    radial-gradient(1px 1px at 14% 55%,rgba(255,255,200,0.7),transparent),
+    radial-gradient(2px 2px at 22% 20%,rgba(255,255,255,0.8),transparent),
+    radial-gradient(1px 1px at 33% 78%,rgba(200,220,255,0.7),transparent),
+    radial-gradient(1.5px 1.5px at 41% 38%,rgba(255,255,255,0.85),transparent),
+    radial-gradient(1px 1px at 50% 62%,rgba(255,230,150,0.7),transparent),
+    radial-gradient(2px 2px at 58% 12%,rgba(255,255,255,0.6),transparent),
+    radial-gradient(1px 1px at 66% 88%,rgba(200,255,220,0.65),transparent),
+    radial-gradient(1.5px 1.5px at 74% 32%,rgba(255,255,255,0.75),transparent),
+    radial-gradient(1px 1px at 82% 68%,rgba(255,220,180,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 90% 15%,rgba(255,255,255,0.9),transparent),
+    radial-gradient(1px 1px at 95% 50%,rgba(200,220,255,0.7),transparent);
+  animation:starsTwinkle 4s ease-in-out infinite alternate;
+}
+@keyframes starsTwinkle{0%{opacity:0.5;}50%{opacity:1;}100%{opacity:0.65;}}
+
+/* Penas flutuantes */
+.float-item{position:fixed;font-size:13px;opacity:0;color:#c8a84b;animation:floatUp linear infinite;pointer-events:none;}
+@media(max-width:360px){.float-item{display:none;}}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  10%{opacity:0.5;}90%{opacity:0.12;}
+  100%{transform:translateY(-100vh) rotate(180deg);opacity:0;}
+}
+
+/* ── WRAP & CARD ── */
+.modal-wrap{position:relative;z-index:1;width:min(680px,100%);margin:auto 0;}
+.card{
+  background:linear-gradient(155deg,#2a1500,#1a0c00);
+  border:2px solid rgba(220,170,60,0.55);
+  border-radius:clamp(16px,4vw,28px);overflow:hidden;
+  box-shadow:0 0 120px rgba(180,100,0,0.35),0 0 60px rgba(220,160,0,0.20),inset 0 1px 0 rgba(255,220,100,0.10);
+}
+
+/* ── HERO ── */
+.modal-hero{
+  background:linear-gradient(160deg,#2e1600,#1a0a00);
+  padding:clamp(12px,3.5vw,20px) clamp(12px,4vw,24px) clamp(8px,2.5vw,14px);
+  text-align:center;position:relative;overflow:hidden;
+}
+.modal-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 60% 25%,rgba(220,160,0,0.28),transparent 65%),
+    radial-gradient(ellipse at 20% 80%,rgba(180,80,0,0.22),transparent 60%),
+    radial-gradient(ellipse at 85% 75%,rgba(160,100,0,0.15),transparent 55%);
+}
+/* Arquipélago Açores fundo hero */
+.modal-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 20%,rgba(255,255,255,0.8),transparent),
+    radial-gradient(1px 1px at 30% 60%,rgba(255,255,200,0.6),transparent),
+    radial-gradient(2px 2px at 50% 12%,rgba(255,255,255,0.75),transparent),
+    radial-gradient(1px 1px at 70% 40%,rgba(200,220,255,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 88% 18%,rgba(255,255,255,0.8),transparent);
+  animation:starsTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* ── ÍCONE DRUMMOND ── */
+.drum-icon{
+  position:relative;z-index:1;
+  width:clamp(56px,14vw,72px);height:clamp(56px,14vw,72px);
+  margin:0 auto 10px;
+  animation:drumPulse 3s ease-in-out infinite;
+}
+.drum-icon svg{width:100%;height:100%;}
+@keyframes drumPulse{
+  0%,100%{filter:drop-shadow(0 0 8px rgba(220,160,40,0.55));}
+  50%{filter:drop-shadow(0 0 20px rgba(240,190,40,0.95));}
+}
+
+.modal-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(17px,4.6vw,30px);color:#f0c84a;
+  text-shadow:0 0 40px rgba(240,180,40,0.70),0 4px 0 rgba(0,0,0,0.5);
+  margin-bottom:2px;position:relative;z-index:1;line-height:1.15;
+}
+.modal-sub{
+  color:rgba(255,210,120,0.65);font-size:clamp(8px,2vw,10px);
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:clamp(6px,2vw,10px);position:relative;z-index:1;
+}
+
+/* ── MINI STATS ── */
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(6px,2vw,12px);flex-wrap:wrap;
+  margin-bottom:clamp(8px,2.5vw,12px);position:relative;z-index:1;
+}
+.stat-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(220,160,40,0.14);
+  border:1px solid rgba(220,160,40,0.40);
+  border-radius:20px;padding:3px 10px;
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(8px,2vw,10px);color:rgba(240,200,100,0.95);
+  letter-spacing:0.3px;white-space:nowrap;
+}
+
+/* VanBerto */
+.modal-vb{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:clamp(10px,2.5vw,20px) 0 4px;position:relative;z-index:1;}
+.modal-vb-robot{width:clamp(58px,15vw,84px);flex-shrink:0;padding-top:clamp(10px,2.5vw,18px);animation:vbFloat 3s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(180,140,40,0.22));}
+.modal-vb-balloon{
+  background:rgba(255,200,80,0.08);border:1.5px solid rgba(240,180,60,0.45);
+  border-radius:16px;padding:7px 12px;font-family:'Fredoka One',cursive;color:#f0c84a;
+  font-size:clamp(10px,2.6vw,13px);text-align:left;position:relative;
+  max-width:min(230px,57vw);line-height:1.5;transition:opacity 0.4s;
+  margin-left:2px;
+}
+.modal-vb-balloon::before{
+  content:'';position:absolute;left:-9px;top:14px;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;
+  border-right:10px solid rgba(240,180,60,0.40);
+}
+@keyframes vbFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(0);}95%{transform:scaleY(1);}}
+@keyframes waveVB{0%{transform:rotate(0deg);}25%{transform:rotate(-18deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-18deg);}100%{transform:rotate(0deg);}}
+
+/* ── GAMES SECTION ── */
+.games-section{padding:clamp(8px,2.5vw,14px) clamp(10px,3vw,16px) clamp(10px,3vw,16px);}
+
+.section-divider{
+  font-family:'Fredoka One',cursive;color:rgba(240,190,70,0.80);
+  font-size:clamp(9px,2.3vw,11px);letter-spacing:1.5px;text-transform:uppercase;
+  margin:clamp(12px,3.5vw,18px) 0 clamp(6px,2vw,10px);
+  display:flex;align-items:center;gap:8px;
+}
+.section-divider:first-child{margin-top:4px;}
+.section-divider::after{
+  content:'✦ ✦ ✦';flex:1;
+  font-size:7px;letter-spacing:4px;
+  color:rgba(180,140,40,0.20);
+  text-align:center;overflow:hidden;
+  display:flex;align-items:center;
+  padding-left:6px;
+}
+.section-desc{
+  font-family:'Nunito',sans-serif;font-weight:700;
+  font-size:clamp(8px,2vw,10px);color:rgba(255,210,120,0.45);
+  margin:clamp(-4px,-1vw,-2px) 0 clamp(5px,1.5vw,8px);
+  padding:0 2px;letter-spacing:0.2px;
+}
+.section-count{
+  font-family:'Fredoka One',cursive;font-size:9px;letter-spacing:1px;
+  background:rgba(220,160,40,0.14);border:1px solid rgba(220,160,40,0.32);
+  border-radius:20px;padding:2px 8px;color:rgba(240,190,80,0.70);white-space:nowrap;
+}
+
+.games-grid{display:grid;gap:clamp(5px,1.5vw,8px);}
+.games-grid-1{grid-template-columns:1fr;}
+.games-grid-2{grid-template-columns:repeat(2,1fr);}
+.games-grid-3{grid-template-columns:repeat(3,1fr);}
+
+@media(max-width:340px){
+  .games-grid-2,.games-grid-3{grid-template-columns:1fr;}
+}
+@media(min-width:341px) and (max-width:480px){
+  .games-grid-3{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .modal-title{font-size:clamp(14px,5vw,20px);}
+}
+
+/* ── GAME CARD ── */
+.game-card{
+  background:rgba(60,28,0,0.55);
+  border:1.5px solid rgba(200,150,40,0.30);
+  border-radius:clamp(12px,3.5vw,16px);
+  padding:clamp(10px,3vw,14px) clamp(6px,2vw,10px) clamp(8px,2.5vw,12px);
+  text-align:center;cursor:pointer;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1),border-color 0.2s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.game-card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--gc);opacity:0;transition:opacity 0.2s;}
+.game-card:hover{transform:translateY(-6px) scale(1.03);border-color:var(--gc);box-shadow:0 12px 32px var(--gc-glow),0 0 0 1px var(--gc);}
+.game-card:hover::before{opacity:0.09;}
+.game-card:hover .game-emoji{transform:scale(1.18) rotate(-4deg);}
+
+.game-emoji{
+  font-size:clamp(28px,7.5vw,38px);line-height:1;
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,0.4));
+}
+.game-name{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(10px,2.6vw,12px);color:rgba(255,255,255,0.92);line-height:1.2;
+}
+.game-tag{
+  display:inline-block;background:var(--gc);color:#fff;
+  font-size:clamp(7px,1.8vw,9px);font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;box-shadow:0 2px 8px var(--gc-glow);margin-top:1px;
+}
+.game-tag.gold{background:rgba(220,170,40,0.20);color:#f0c84a;border:1px solid rgba(220,170,40,0.55);box-shadow:0 2px 12px rgba(220,170,40,0.30);}
+.game-card:active{transform:scale(0.97);transition:transform 0.1s ease;}
+.game-card.destaque:active{transform:scale(0.98);}
+
+/* destaque card */
+.game-card.destaque{
+  border-color:rgba(220,160,40,0.45);
+  box-shadow:0 0 0 1px rgba(220,160,40,0.18),0 4px 20px rgba(180,100,0,0.22);
+  background:rgba(50,22,0,0.65);
+}
+.game-card.destaque{flex-direction:row;gap:clamp(10px,3vw,16px);padding:clamp(8px,2.5vw,14px) clamp(12px,3.5vw,18px);justify-content:flex-start;text-align:left;}
+.game-card.destaque .game-info{display:flex;flex-direction:column;gap:3px;flex:1;}
+.game-card.destaque .game-desc{font-size:clamp(9px,2.3vw,11px);color:rgba(255,255,255,0.58);font-family:'Nunito',sans-serif;font-weight:700;line-height:1.4;}
+.game-card.destaque .game-tag{align-self:flex-start;}
+.game-card.destaque .game-emoji{font-size:clamp(28px,7.5vw,38px);}
+.game-card.destaque .game-name{font-size:clamp(12px,3.5vw,16px);}
+
+/* destaque em grid-2: coluna vertical para não espremer */
+.games-grid-2 .game-card.destaque{flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(10px,3vw,14px);}
+.games-grid-2 .game-card.destaque .game-desc{font-size:clamp(8px,2vw,10px);}
+.games-grid-2 .game-card.destaque .game-name{font-size:clamp(11px,3vw,14px);}
+
+/* Descrição curta nos cards pequenos */
+.game-desc-small{
+  font-size:clamp(8px,2vw,10px);color:rgba(255,255,255,0.48);
+  font-family:'Nunito',sans-serif;font-weight:700;line-height:1.35;
+  margin-top:1px;
+}
+
+/* ── CARD ICONS (SVG) ── */
+.card-icon{
+  width:clamp(38px,9vw,52px);height:clamp(38px,9vw,52px);
+  flex-shrink:0;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,0.45));
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1);
+}
+.game-icon{display:flex;align-items:center;justify-content:center;line-height:1;}
+.game-card:hover .card-icon{transform:scale(1.15) rotate(-4deg);}
+
+/* ── FOOTER ── */
+.modal-footer{
+  background:rgba(0,0,0,0.35);border-top:1px solid rgba(220,160,40,0.20);
+  padding:clamp(9px,2.5vw,12px) clamp(12px,4vw,22px);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:4px;
+}
+.footer-credit{font-family:'Fredoka One',cursive;color:rgba(255,210,100,0.52);font-size:clamp(11px,2.8vw,13px);letter-spacing:0.3px;white-space:nowrap;}
+.footer-icon{font-size:clamp(15px,3.5vw,19px);animation:vbFloat 2.5s ease-in-out infinite;}
+
+@media(min-width:560px){
+  .games-grid-2{grid-template-columns:repeat(2,1fr);}
+  .games-grid-2.can-3{grid-template-columns:repeat(3,1fr);}
+}
+@supports(padding-bottom:env(safe-area-inset-bottom)){body{padding-bottom:max(clamp(10px,3vw,24px),env(safe-area-inset-bottom));}}
+@media(max-height:560px){
+  .drum-icon{display:none;}
+  .hero-stats{display:none;}
+  .modal-hero{padding:8px 14px 8px;}
+  .modal-vb-robot{width:36px;}
+}
+
+/* ── BARRA DE PROGRESSO ── */
+.progress-bar-wrap{
+  padding:clamp(8px,2.5vw,12px) clamp(12px,4vw,22px) clamp(6px,2vw,10px);
+  background:rgba(0,0,0,0.22);
+  border-bottom:1px solid rgba(220,160,40,0.15);
+}
+.progress-label{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(9px,2.3vw,11px);
+  color:rgba(240,190,80,0.75);
+  letter-spacing:0.5px;
+  margin-bottom:6px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.progress-label span{color:#f0c84a;}
+.progress-track{
+  height:7px;background:rgba(220,160,40,0.12);
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(220,160,40,0.18);
+}
+.progress-fill{
+  height:100%;width:0%;border-radius:20px;
+  background:linear-gradient(90deg,#c8920a,#f0c84a,#ffe08a);
+  box-shadow:0 0 10px rgba(240,190,40,0.55);
+  transition:width 0.7s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes shimmerBar{
+  0%{background-position:0% 50%;filter:brightness(1);}
+  100%{background-position:100% 50%;filter:brightness(1.25);}
+}
+
+/* ── NAV ÂNCORAS ── */
+.section-nav{
+  display:flex;gap:clamp(4px,1.5vw,8px);
+  padding:clamp(7px,2vw,10px) clamp(12px,4vw,22px);
+  background:rgba(0,0,0,0.18);
+  border-bottom:1px solid rgba(220,160,40,0.12);
+  overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(8px);
+}
+.section-nav::-webkit-scrollbar{display:none;}
+.nav-btn{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(9px,2.2vw,11px);
+  color:rgba(240,190,80,0.60);
+  background:rgba(220,160,40,0.08);
+  border:1px solid rgba(220,160,40,0.20);
+  border-radius:20px;padding:4px 12px;
+  cursor:pointer;white-space:nowrap;
+  transition:all 0.18s ease;letter-spacing:0.4px;
+  flex-shrink:0;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:#f0c84a;background:rgba(220,160,40,0.22);
+  border-color:rgba(220,160,40,0.65);
+  box-shadow:0 0 14px rgba(240,190,40,0.30);
+}
+.nav-btn.active{
+  background:rgba(220,160,40,0.28);
+  box-shadow:0 0 16px rgba(240,190,40,0.40),inset 0 -2px 0 #f0c84a;
+  font-size:clamp(10px,2.4vw,12px);
+}
+
+/* ── CARD VISITADO ── */
+.game-card.visited{
+  border-color:rgba(220,160,40,0.55);
+  background:rgba(80,40,0,0.42);
+  padding-bottom:clamp(26px,6vw,30px); /* espaço para o badge não sobrepor texto */
+}
+/* destaque card visited: badge no canto superior direito para não colidir com layout horizontal */
+.game-card.destaque.visited{
+  padding-bottom:clamp(8px,2.5vw,14px); /* restaura padding normal */
+  padding-top:clamp(22px,5vw,28px);      /* sobe o badge para o topo */
+}
+.game-card.visited::after{
+  content:'✓ Visitado';
+  position:absolute;bottom:6px;right:8px;
+  font-size:clamp(8px,2vw,10px);font-weight:900;
+  font-family:'Fredoka One',cursive;
+  color:#f0c84a;
+  background:rgba(30,15,0,0.80);
+  border:1px solid rgba(220,160,40,0.60);
+  border-radius:20px;padding:2px 7px;
+  opacity:1;letter-spacing:0.3px;
+  pointer-events:none;
+  box-shadow:0 0 8px rgba(220,160,40,0.20);
+  /* Garantir que nunca sobrepõe o topo do conteúdo */
+  max-width:calc(100% - 16px);
+  white-space:nowrap;
+  z-index:2;
+}
+/* Em cards destaque (horizontal), badge vai para o topo direito */
+.game-card.destaque.visited::after{
+  bottom:auto;
+  top:7px;right:8px;
+}
+
+@keyframes newPulse{0%,100%{opacity:0.7;box-shadow:none;}50%{opacity:1;box-shadow:0 0 10px rgba(255,80,80,0.40);}}
+
+/* ── COMBOIO CARD (destaque-style extra) ── */
+.drum-icon{animation:drumPulse 3s ease-in-out infinite;}
+.modal-title{animation:titleGlow 3s ease-in-out infinite alternate;}
+@keyframes titleGlow{0%{text-shadow:0 0 40px rgba(240,180,40,0.70),0 4px 0 rgba(0,0,0,0.5);}100%{text-shadow:0 0 60px rgba(240,200,60,0.90),0 4px 0 rgba(0,0,0,0.5);}}
+
+.game-card.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<!-- Penas / elementos flutuantes -->
+<div class="float-item" style="left:8%;animation-duration:13s;animation-delay:0s;">🪶</div>
+<div class="float-item" style="left:23%;animation-duration:19s;animation-delay:3s;font-size:10px;">✦</div>
+<div class="float-item" style="left:40%;animation-duration:15s;animation-delay:7s;font-size:9px;">📜</div>
+<div class="float-item" style="left:57%;animation-duration:21s;animation-delay:2s;">✦</div>
+<div class="float-item" style="left:72%;animation-duration:17s;animation-delay:10s;font-size:10px;">🪶</div>
+<div class="float-item" style="left:88%;animation-duration:12s;animation-delay:5s;">✦</div>
+
+<div class="modal-wrap">
+  <div class="card">
+
+    <!-- HERO -->
+    <div class="modal-hero">
+
+      <!-- mapa removido -->
+
+
+      <!-- Ícone Drummond (pena + livro) -->
+      <div class="drum-icon">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="drumBg" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#1a3d14"/>
+              <stop offset="100%" stop-color="#0a2008"/>
+            </radialGradient>
+          </defs>
+          <circle cx="30" cy="30" r="29" fill="url(#drumBg)"/>
+          <circle cx="30" cy="30" r="28.5" fill="none" stroke="#c8a84b" stroke-width="1.2" stroke-opacity="0.7"/>
+          <!-- Livro aberto -->
+          <path d="M10,22 Q10,18 14,18 L28,20 L28,42 L14,40 Q10,40 10,36 Z" fill="rgba(180,140,40,0.25)" stroke="#c8a84b" stroke-width="1.2"/>
+          <path d="M50,22 Q50,18 46,18 L32,20 L32,42 L46,40 Q50,40 50,36 Z" fill="rgba(180,140,40,0.25)" stroke="#c8a84b" stroke-width="1.2"/>
+          <line x1="28" y1="20" x2="32" y2="20" stroke="#c8a84b" stroke-width="1.5"/>
+          <line x1="28" y1="42" x2="32" y2="42" stroke="#c8a84b" stroke-width="1.5"/>
+          <!-- Pena -->
+          <path d="M36,10 Q50,6 48,22 Q44,16 38,18 Q42,24 36,30 Q30,22 36,10 Z" fill="#c8a84b" opacity="0.9"/>
+          <line x1="36" y1="30" x2="30" y2="44" stroke="#c8a84b" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Linhas do livro -->
+          <line x1="14" y1="26" x2="26" y2="27" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+          <line x1="14" y1="30" x2="26" y2="30" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+          <line x1="14" y1="34" x2="26" y2="34" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+          <line x1="34" y1="26" x2="46" y2="27" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+          <line x1="34" y1="30" x2="46" y2="30" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+          <line x1="34" y1="34" x2="46" y2="34" stroke="#c8a84b" stroke-width="0.8" stroke-opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="modal-title">Francisco Ferreira Drummond</div>
+      <div class="modal-sub">Historiador · Erudito · Terceira</div>
+
+      <div class="hero-stats">
+        <span class="stat-badge">📅 1796 – 1858</span>
+        <span class="stat-badge">🏝️ Ilha Terceira</span>
+        <span class="stat-badge">📚 Anais da Ilha Terceira</span>
+      </div>
+
+      <!-- VanBerto -->
+      <div class="modal-vb">
+        <div class="modal-vb-robot">
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg3d" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/>
+              </linearGradient>
+              <linearGradient id="vg3d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="34" fill="rgba(0,80,30,0.18)"/>
+            <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#bg3d)"/>
+            <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+            <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#bg3d)"/>
+            <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vg3d)"/>
+            <rect x="26" y="15" width="28" height="16" rx="8" fill="#e5f2ff" opacity="0.9"
+              style="transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;"/>
+            <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+            <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+            <line x1="40" y1="10" x2="40" y2="4" stroke="#c8a84b" stroke-width="2"/>
+            <circle cx="40" cy="3" r="2.5" fill="#c8a84b"/>
+            <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+            <rect x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"
+              style="transform-origin:65px 44px;animation:waveVB 1.5s ease-in-out infinite;"/>
+            <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+            <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          </svg>
+        </div>
+        <div class="modal-vb-balloon" id="vbMsg">
+          Olá! Sou o VanBerto's <br>Vamos explorar Drummond!
+        </div>
+      </div>
+    </div>
+
+    <!-- JOGOS -->
+    <div class="games-section">
+
+
+      <!-- NAV ÂNCORAS -->
+      <nav class="section-nav" aria-label="Navegar por categoria">
+        <button class="nav-btn active" onclick="scrollToSection('sec-destaque')">🌟 Destaque</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-palavras')">📖 Palavras</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-exploracao')">🎯 Exploração</button>
+      </nav>
+
+      <!-- 🌟 DESTAQUE -->
+      <div id="sec-destaque" class="section-divider">🌟 Destaque <span class="section-count">3 jogos</span></div>
+      <div class="games-grid games-grid-1">
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-s_Missao_Drummond/" target="_blank"
+           style="--gc:#f0c84a;--gc-glow:rgba(220,180,40,0.45);">
+          <div class="game-icon" style="flex-shrink:0;">
+            <svg class="card-icon" style="width:clamp(42px,11vw,58px);height:clamp(42px,11vw,58px);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="ig_missao" cx="45%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#a05c00"/>
+                  <stop offset="100%" stop-color="#5a2800"/>
+                </radialGradient>
+              </defs>
+              <circle cx="24" cy="24" r="22" fill="url(#ig_missao)"/>
+              <ellipse cx="24" cy="20" rx="12" ry="3.5" fill="#f0c84a"/>
+              <path d="M16,20 Q14,14 24,12 Q34,14 32,20 Z" fill="#d4a830"/>
+              <circle cx="24" cy="26" r="6" fill="#f5c98a"/>
+              <circle cx="22" cy="25" r="1.2" fill="#3a1a00"/>
+              <circle cx="26" cy="25" r="1.2" fill="#3a1a00"/>
+              <path d="M21.5,28 Q24,30 26.5,28" stroke="#3a1a00" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <path d="M18,32 Q16,42 24,42 Q32,42 30,32 Q28,36 24,36 Q20,36 18,32 Z" fill="#8b4510"/>
+              <path d="M21,33 Q21,30 24,30 Q27,30 27,33 Q27,36 24,37 Q21,36 21,33 Z" fill="#f0c84a" opacity=".9"/>
+              <rect x="30" y="30" width="8" height="6" rx="1.5" fill="#f5e6c0" transform="rotate(-20 34 33)"/>
+              <line x1="31" y1="31" x2="37" y2="30" stroke="#c8a84b" stroke-width="0.8" opacity=".6"/>
+              <line x1="31.5" y1="33" x2="37.5" y2="32" stroke="#c8a84b" stroke-width="0.8" opacity=".6"/>
+              <text x="8" y="12" fill="#f0c84a" font-size="5" opacity=".9">✦</text>
+              <text x="38" y="10" fill="#f0c84a" font-size="4" opacity=".7">✦</text>
+              <text x="6" y="36" fill="#f0c84a" font-size="3.5" opacity=".6">✦</text>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">Missão Drummond</div>
+            <div class="game-desc">Embarca numa missão histórica pelos Açores e segue os passos do grande historiador da Ilha Terceira!</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="game-tag gold">★ Destaque</span>
+              <span class="game-tag" style="background:rgba(234,88,12,0.18);color:#fb923c;border:1px solid rgba(234,88,12,0.50);box-shadow:none;">🗺️ Aventura</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+      <div class="games-grid games-grid-2" style="margin-top:clamp(5px,1.5vw,8px);">
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-s-Drummond-rtComboio/" target="_blank"
+           style="--gc:#1a5a8a;--gc-glow:rgba(26,90,138,0.55);">
+          <div class="game-icon" style="flex-shrink:0;">
+            <svg class="card-icon" style="width:clamp(42px,11vw,58px);height:clamp(42px,11vw,58px);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ig_comboio" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1a5a8a"/>
+                  <stop offset="100%" stop-color="#0a2e50"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="22" fill="url(#ig_comboio)"/>
+              <circle cx="12" cy="9" r="3.5" fill="rgba(200,168,75,0.30)"/>
+              <circle cx="16" cy="6" r="2.5" fill="rgba(200,168,75,0.20)"/>
+              <circle cx="20" cy="8" r="2" fill="rgba(200,168,75,0.15)"/>
+              <rect x="10" y="12" width="5" height="5" rx="1" fill="#c8a84b" opacity=".85"/>
+              <rect x="7" y="17" width="22" height="11" rx="4" fill="#c8a84b" opacity=".90"/>
+              <rect x="24" y="13" width="11" height="11" rx="2" fill="#a07820" opacity=".95"/>
+              <rect x="26" y="15" width="7" height="5" rx="1.5" fill="rgba(180,220,255,0.50)"/>
+              <circle cx="13" cy="30" r="4.5" fill="#0a2e50"/>
+              <circle cx="13" cy="30" r="3" fill="#c8a84b"/>
+              <circle cx="13" cy="30" r="1.2" fill="#0a2e50"/>
+              <circle cx="24" cy="30" r="4" fill="#0a2e50"/>
+              <circle cx="24" cy="30" r="2.5" fill="#c8a84b"/>
+              <circle cx="24" cy="30" r="1" fill="#0a2e50"/>
+              <rect x="31" y="19" width="14" height="9" rx="2.5" fill="rgba(200,168,75,0.18)" stroke="#c8a84b" stroke-width="1.2"/>
+              <circle cx="38" cy="12" r="5.5" fill="#f0c84a" opacity=".95"/>
+              <polygon points="36,17 40,17 38,20" fill="#f0c84a" opacity=".95"/>
+              <text x="38" y="13" fill="#0a2e50" font-size="7" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">?</text>
+              <circle cx="36" cy="30" r="3" fill="#0a2e50"/>
+              <circle cx="36" cy="30" r="1.8" fill="#c8a84b"/>
+              <line x1="30" y1="26" x2="32" y2="26" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="5" y1="35" x2="43" y2="35" stroke="rgba(200,168,75,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="8" y1="35" x2="8" y2="38" stroke="rgba(200,168,75,0.30)" stroke-width="1"/>
+              <line x1="16" y1="35" x2="16" y2="38" stroke="rgba(200,168,75,0.30)" stroke-width="1"/>
+              <line x1="24" y1="35" x2="24" y2="38" stroke="rgba(200,168,75,0.30)" stroke-width="1"/>
+              <line x1="32" y1="35" x2="32" y2="38" stroke="rgba(200,168,75,0.30)" stroke-width="1"/>
+              <line x1="40" y1="35" x2="40" y2="38" stroke="rgba(200,168,75,0.30)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">Comboio Drummond</div>
+            <div class="game-desc">Parte em viagem pelo universo de Drummond, rebenta os balões certos e sobe de nível!</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="game-tag gold">★ Destaque</span>
+              <span class="game-tag" style="background:rgba(26,90,138,0.20);color:#7dd3fc;border:1px solid rgba(26,90,138,0.55);box-shadow:none;">🎈 Balões</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-s-Drummon-rt-Hora-do-Codigo/" target="_blank"
+           style="--gc:#22c55e;--gc-glow:rgba(34,197,94,0.45);">
+          <div class="game-icon" style="flex-shrink:0;">
+            <svg class="card-icon" style="width:clamp(42px,11vw,58px);height:clamp(42px,11vw,58px);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="ig_hora" cx="45%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#166534"/>
+                  <stop offset="100%" stop-color="#052e16"/>
+                </radialGradient>
+              </defs>
+              <circle cx="24" cy="24" r="22" fill="url(#ig_hora)"/>
+              <rect x="7" y="11" width="34" height="23" rx="4" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="1.5"/>
+              <rect x="9" y="13" width="30" height="19" rx="2.5" fill="rgba(2,20,8,0.90)"/>
+              <text x="11" y="21" fill="#22c55e" font-size="6" font-family="monospace" font-weight="900">&lt;/&gt;</text>
+              <line x1="11" y1="25" x2="30" y2="25" stroke="#22c55e" stroke-width="1.3" stroke-opacity=".55" stroke-linecap="round"/>
+              <line x1="11" y1="28" x2="22" y2="28" stroke="#22c55e" stroke-width="1.3" stroke-opacity=".35" stroke-linecap="round"/>
+              <rect x="23" y="26" width="2.5" height="4.5" rx="0.5" fill="#22c55e" opacity=".95"/>
+              <rect x="20" y="34" width="8" height="2.5" rx="1" fill="#22c55e" opacity=".5"/>
+              <rect x="15" y="36.5" width="18" height="2" rx="1" fill="#22c55e" opacity=".4"/>
+              <path d="M37,9 Q44,6 42,16 Q39,12 36,13 Q39,17 35,21 Q30,15 37,9 Z" fill="#c8a84b" opacity=".9"/>
+              <line x1="35" y1="21" x2="31" y2="28" stroke="#c8a84b" stroke-width="1" stroke-linecap="round" stroke-opacity=".7"/>
+              <text x="7" y="10" fill="#22c55e" font-size="4" opacity=".6">✦</text>
+              <text x="40" y="42" fill="#c8a84b" font-size="3.5" opacity=".5">✦</text>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">Hora do Código Drummond</div>
+            <div class="game-desc">Aprende a programar enquanto descobres a vida de Drummond: historiador, naturalista e figura da Ilha Terceira!</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="game-tag gold">★ Destaque</span>
+              <span class="game-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;border:1px solid rgba(34,197,94,0.45);box-shadow:none;">💻 Código</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+
+
+      <!-- 📖 PALAVRAS & SABER -->
+      <div id="sec-palavras" class="section-divider">📖 Palavras &amp; Saber <span class="section-count">2 jogos</span></div>
+      <div class="section-desc">Jogos de vocabulário e escrita inspirados em Drummond</div>
+      <div class="games-grid games-grid-2">
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-rt-SopadeLetras/" target="_blank"
+           style="--gc:#a03010;--gc-glow:rgba(160,48,16,0.50);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_sopa2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c03810"/>
+                <stop offset="100%" stop-color="#7a1500"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_sopa2)"/>
+            <text x="10" y="17" fill="rgba(200,168,75,0.35)" font-size="8" font-family="Fredoka One,cursive">D F</text>
+            <text x="9" y="26" fill="rgba(200,168,75,0.35)" font-size="8" font-family="Fredoka One,cursive">A B C</text>
+            <text x="10" y="35" fill="rgba(200,168,75,0.35)" font-size="8" font-family="Fredoka One,cursive">R E</text>
+            <circle cx="26" cy="22" r="9" fill="none" stroke="#c8a84b" stroke-width="3"/>
+            <line x1="32" y1="29" x2="38" y2="37" stroke="#c8a84b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="26" cy="22" r="5" fill="rgba(200,168,75,0.15)"/>
+            <text x="26" y="23" fill="#c8a84b" font-size="6" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">FD</text>
+          </svg></div>
+          <div class="game-name">Sopa de Letras</div>
+          
+        </a>
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-rt-Palavras-Cruzadas/" target="_blank"
+           style="--gc:#c8a84b;--gc-glow:rgba(180,140,40,0.38);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_cruz2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b8960a"/>
+                <stop offset="100%" stop-color="#7a6000"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_cruz2)"/>
+            <rect x="10" y="10" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <rect x="20" y="10" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <rect x="30" y="10" width="8" height="8" rx="1.5" fill="rgba(200,168,75,0.25)" stroke="#c8a84b" stroke-width="1"/>
+            <rect x="10" y="20" width="8" height="8" rx="1.5" fill="rgba(200,168,75,0.25)" stroke="#c8a84b" stroke-width="1"/>
+            <rect x="20" y="20" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <rect x="30" y="20" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <rect x="10" y="30" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <rect x="20" y="30" width="8" height="8" rx="1.5" fill="rgba(200,168,75,0.25)" stroke="#c8a84b" stroke-width="1"/>
+            <rect x="30" y="30" width="8" height="8" rx="1.5" fill="#c8a84b" opacity=".9"/>
+            <line x1="34" y1="14" x2="42" y2="6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></div>
+          <div class="game-name">Palavras Cruzadas</div>
+          
+        </a>
+
+      </div>
+
+      <!-- 🎯 EXPLORAÇÃO -->
+      <div id="sec-exploracao" class="section-divider">🎯 Exploração <span class="section-count">4 jogos</span></div>
+      <div class="section-desc">Descobre a vida e obra de Drummond através de desafios</div>
+
+      <div class="games-grid games-grid-2" style="margin-bottom:clamp(5px,1.5vw,8px);">
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-rt-Quiz/" target="_blank"
+           style="--gc:#3d1a8f;--gc-glow:rgba(61,26,143,0.50);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_quiz2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3d1a8f"/>
+                <stop offset="100%" stop-color="#1a0060"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_quiz2)"/>
+            <rect x="10" y="10" width="28" height="22" rx="6" fill="rgba(200,168,75,0.15)" stroke="#c8a84b" stroke-width="1.5"/>
+            <polygon points="14,32 10,40 22,32" fill="#c8a84b" opacity=".7"/>
+            <text x="24" y="24" fill="#c8a84b" font-size="18" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">?</text>
+          </svg></div>
+          <div class="game-name">Quiz</div>
+          
+        </a>
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-rt-Quem-sou-eu/" target="_blank"
+           style="--gc:#1a7a3a;--gc-glow:rgba(26,122,58,0.50);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_quem" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a7a3a"/>
+                <stop offset="100%" stop-color="#0a4020"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_quem)"/>
+            <circle cx="24" cy="16" r="7" fill="#c8a84b" opacity=".9"/>
+            <path d="M12,38 Q12,28 24,28 Q36,28 36,38 Z" fill="#c8a84b" opacity=".9"/>
+            <circle cx="34" cy="12" r="8" fill="#0a4020"/>
+            <text x="34" y="13" fill="#c8a84b" font-size="11" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">?</text>
+          </svg></div>
+          <div class="game-name">Quem sou eu?</div>
+          
+        </a>
+
+      </div>
+      <div class="games-grid games-grid-2">
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-rt-Linha-de-Tempo/" target="_blank"
+           style="--gc:#0a5a7a;--gc-glow:rgba(10,90,122,0.50);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_linha" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0a5a7a"/>
+                <stop offset="100%" stop-color="#063a55"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_linha)"/>
+            <line x1="8" y1="24" x2="40" y2="24" stroke="#c8a84b" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="40,24 34,20 34,28" fill="#c8a84b"/>
+            <circle cx="13" cy="24" r="3.5" fill="#c8a84b"/>
+            <circle cx="22" cy="24" r="3.5" fill="#c8a84b" opacity=".7"/>
+            <circle cx="31" cy="24" r="3.5" fill="#c8a84b" opacity=".5"/>
+            <line x1="13" y1="18" x2="13" y2="14" stroke="#c8a84b" stroke-width="1.2" stroke-opacity=".7"/>
+            <line x1="22" y1="30" x2="22" y2="34" stroke="#c8a84b" stroke-width="1.2" stroke-opacity=".7"/>
+            <line x1="31" y1="18" x2="31" y2="14" stroke="#c8a84b" stroke-width="1.2" stroke-opacity=".5"/>
+          </svg></div>
+          <div class="game-name">Linha do Tempo</div>
+          
+        </a>
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-Drummond-art-Memoria/" target="_blank"
+           style="--gc:#7a1a6a;--gc-glow:rgba(122,26,106,0.50);">
+          <div class="game-icon"><svg class="card-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ig_mem" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7a1a6a"/>
+                <stop offset="100%" stop-color="#4a0842"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#ig_mem)"/>
+            <rect x="8" y="14" width="14" height="18" rx="3" fill="rgba(200,168,75,0.2)" stroke="#c8a84b" stroke-width="1.5"/>
+            <rect x="26" y="14" width="14" height="18" rx="3" fill="#c8a84b" opacity=".85"/>
+            <text x="33" y="24" fill="#4a0842" font-size="10" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">🪶</text>
+            <text x="15" y="24" fill="#c8a84b" font-size="12" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">?</text>
+            <text x="13" y="38" fill="#c8a84b" font-size="7" text-anchor="middle" dominant-baseline="central" opacity=".7">✦</text>
+            <text x="24" y="38" fill="#c8a84b" font-size="7" text-anchor="middle" dominant-baseline="central" opacity=".5">✦</text>
+            <text x="35" y="38" fill="#c8a84b" font-size="7" text-anchor="middle" dominant-baseline="central" opacity=".7">✦</text>
+          </svg></div>
+          <div class="game-name">Jogo de Memória</div>
+          
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <span class="footer-credit">✨ VanBerto's</span>
+      <span class="footer-icon">🏝️</span>
+      <span class="footer-credit">Professora Vanda Várzea</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Mensagens VanBerto ──
+const msgs = [
+  "Olá! Sou o VanBerto's <br>Vamos explorar Drummond!",
+  "Drummond nasceu em 1796<br>na Ilha Terceira! 🏝️",
+  "Escreveu os famosos<br>Anais da Ilha Terceira! 📚",
+  "Foi naturalista, militar<br>e grande historiador! 🪶",
+  "Viveu entre 1796<br>e 1858 nos Açores! 📅",
+  "Experimenta o Comboio<br>Drummond, vai ser divertido! 🚂",
+  "Na Hora do Código<br>descobre a vida de Drummond! 💻",
+  "Deixou um legado imenso<br>para a história açoriana! 🏆",
+  "Descobre tudo sobre<br>este herói da Terceira! 🌟",
+  "Quantas curiosidades<br>sabes sobre Drummond? 🎯",
+];
+let msgIdx = 0;
+const vbEl = document.getElementById('vbMsg');
+setInterval(() => {
+  vbEl.style.opacity = '0';
+  setTimeout(() => { msgIdx = (msgIdx+1)%msgs.length; vbEl.innerHTML=msgs[msgIdx]; vbEl.style.opacity='1'; }, 400);
+}, 5500);
+
+// ── Estado visitado (localStorage) ──
+const STORAGE_KEY = 'drummond_visited_v1';
+const TOTAL_GAMES = 9;
+
+function getVisited() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); } catch { return new Set(); }
+}
+function saveVisited(set) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
+}
+function updateProgress(visited) {
+  // barra de progresso removida — sem ação
+}
+
+// Marcar cards já visitados + listener para novos cliques
+const visited = getVisited();
+document.querySelectorAll('.game-card').forEach((c, i) => {
+  const href = c.getAttribute('href');
+  if (href && visited.has(href)) c.classList.add('visited');
+
+  // Animação de entrada escalonada
+  c.style.opacity='0'; c.style.transform='translateY(18px) scale(0.96)';
+  c.style.transition=`opacity 0.5s ${i*0.08}s, transform 0.5s ${i*0.08}s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s, border-color 0.2s`;
+  setTimeout(()=>{ c.style.opacity='1'; c.style.transform='translateY(0) scale(1)'; }, 60+i*70);
+
+  c.addEventListener('click', () => {
+    if (!href) return;
+    visited.add(href);
+    saveVisited(visited);
+    c.classList.add('visited');
+    updateProgress(visited);
+  });
+});
+updateProgress(visited);
+
+// ── Scroll suave para secção ──
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Destacar botão ativo
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('onclick')?.includes(id));
+  });
+}
+
+// Atualizar botão ativo ao fazer scroll
+const sections = [
+  { id: 'sec-destaque', btn: 0 },
+  { id: 'sec-palavras', btn: 1 },
+  { id: 'sec-exploracao', btn: 2 },
+];
+const navBtns = document.querySelectorAll('.nav-btn');
+const card = document.querySelector('.card');
+(card || window).addEventListener('scroll', () => {
+  const scrollTop = card ? card.scrollTop : window.scrollY;
+  let active = 0;
+  sections.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    if (el && el.offsetTop - 80 <= scrollTop) active = i;
+  });
+  navBtns.forEach((b, i) => b.classList.toggle('active', i === active));
+}, { passive: true });
+
+// ── Pesquisa de jogos ──
+
+
+// ── VanBerto reage ao hover dos jogos ──
+const gameHints = {
+  'SopadeLetras': 'Encontra as palavras escondidas! 🔍',
+  'Palavras-Cruzadas': 'Cruza as letras e descobre! ✏️',
+  'rt-Quiz': 'Testa os teus conhecimentos! 🧠',
+  'Quem-sou-eu': 'Adivinha quem é a personagem! 🎭',
+  'Linha-de-Tempo': 'Ordena os eventos históricos! 📅',
+  'Memoria': 'Treina a memória com Drummond! 🃏',
+  'missao': 'Embarca numa missão épica! 🗺️',
+  'Comboio': 'Apanha o comboio do saber! 🚂',
+  'Codigo': 'Programa e aprende ao mesmo tempo! 💻',
+};
+let vbDefault = null;
+document.querySelectorAll('.game-card').forEach(card => {
+  const href = card.getAttribute('href') || '';
+  const hint = Object.entries(gameHints).find(([k]) => href.includes(k));
+  if (!hint) return;
+  card.addEventListener('mouseenter', () => {
+    if (!vbDefault) vbDefault = vbEl.innerHTML;
+    vbEl.style.opacity = '0';
+    setTimeout(() => { vbEl.innerHTML = hint[1]; vbEl.style.opacity = '1'; }, 200);
+  });
+  card.addEventListener('mouseleave', () => {
+    if (vbDefault) {
+      vbEl.style.opacity = '0';
+      setTimeout(() => { vbEl.innerHTML = msgs[msgIdx]; vbEl.style.opacity = '1'; vbDefault = null; }, 200);
+    }
+  });
+});
+
+</script>
+<script>
+window.addEventListener('load',function(){
+});
+</script>
+</body>
+</html>
